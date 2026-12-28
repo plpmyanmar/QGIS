@@ -25,3 +25,5 @@ RUN make MXE_TARGETS=x86_64-w64-mingw32.shared.posix -j 16 \
 
 RUN chmod -R a+rw /mxe/usr/x86_64-w64-mingw32.shared.posix
 
+RUN useradd -U -u 1000 appuser && chown -R 1000:1000 /mxe
+USER 1000
